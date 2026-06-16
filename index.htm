@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الدراسات الاجتماعية - الصف الثاني عشر</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            direction: rtl;
+            padding: 20px;
+            padding-bottom: 80px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .info-bar {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .info-item .label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .info-item .value {
+            color: #1e3c72;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .section-container {
+            padding: 30px;
+            display: none;
+        }
+
+        .section-container.active {
+            display: block;
+        }
+
+        .reading-passage {
+            background: #fff9e6;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-right: 5px solid #ffc107;
+            line-height: 2;
+            font-size: 17px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .passage-title {
+            font-weight: bold;
+            color: white;
+            background: #ffc107;
+            margin-bottom: 20px;
+            font-size: 20px;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .data-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .data-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid #e9ecef;
+            font-size: 15px;
+            background: #f8f9fa;
+        }
+
+        .info-box {
+            background: #e8f5e9;
+            border-right: 5px solid #4caf50;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        .question-block {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 3px solid #e9ecef;
+        }
+
+        .question-header {
+            background: #667eea;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .question-text {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            line-height: 1.8;
+            border-right: 5px solid #2196F3;
+            font-weight: 500;
+        }
+
+        .options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid #dee2e6;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+        }
+
+        .option input[type="radio"] {
+            margin-left: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .option.selected {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .navigation {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 3px solid #dee2e6;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-submit {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            height: 10px;
+            margin: 20px 30px;
+            border-radius: 5px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .results {
+            display: none;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .results.active {
+            display: block;
+        }
+
+        .score-circle {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .score-circle .score {
+            font-size: 56px;
+            font-weight: bold;
+        }
+
+        .certificate {
+            display: none;
+            background: white;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 50px;
+            border-radius: 20px;
+            border: 15px solid;
+            border-image: linear-gradient(45deg, #667eea, #764ba2, #ffc107, #28a745) 1;
+        }
+
+        .certificate.active {
+            display: block;
+        }
+
+        .certificate-title {
+            font-size: 40px;
+            color: #1e3c72;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .student-name {
+            font-size: 36px;
+            color: #667eea;
+            font-weight: bold;
+            margin: 30px 0;
+            text-align: center;
+            border-bottom: 3px solid #667eea;
+            display: inline-block;
+            padding: 10px 30px;
+        }
+
+        .signature-block {
+            display: inline-block;
+            margin: 30px 60px;
+            text-align: center;
+        }
+
+        .signature-line {
+            border-top: 2px solid #333;
+            width: 200px;
+            margin: 40px auto 10px;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            z-index: 1000;
+        }
+
+        @media print {
+            .container, .footer { display: none; }
+            .certificate { display: block !important; border: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>اختبار الدراسات الاجتماعية</h1>
+            <p>الصف الثاني عشر - الفصل الثالث 2025-2026</p>
+        </div>
+
+        <div class="info-bar">
+            <div class="info-item">
+                <div class="label">عدد الأسئلة</div>
+                <div class="value">25</div>
+            </div>
+            <div class="info-item">
+                <div class="label">الدرجة الكلية</div>
+                <div class="value">100</div>
+            </div>
+            <div class="info-item">
+                <div class="label">المدة</div>
+                <div class="value">120 دقيقة</div>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+        </div>
+
+        <!-- Section 1: Questions 1-5 -->
+        <div class="section-container active" data-section="1">
+            <div class="reading-passage">
+                <div class="passage-title">📖 اقرأ النص التالي بعناية ثم أجب عن الأسئلة من 1 إلى 5</div>
+                تولي دولة الإمارات العربية المتحدة اهتماماً كبيراً واستثنائياً بالمبادرات المحلية التنموية الشاملة التي تهدف إلى بناء مجتمع سعيد ومستدام ومزدهر للأجيال الحالية والقادمة. وقد أطلق صاحب السمو الشيخ محمد بن راشد آل مكتوم نائب رئيس الدولة رئيس مجلس الوزراء حاكم دبي، وصاحب السمو الشيخ محمد بن زايد آل نهيان رئيس الدولة حفظهما الله، العديد من المبادرات الرائدة والطموحة في مجالات متنوعة تشمل الطاقة المتجددة والنظيفة، والتعليم النوعي المتطور، والصحة الوقائية والعلاجية، والابتكار والتكنولوجيا المتقدمة، والتنمية المستدامة الشاملة التي تراعي البيئة والإنسان معاً.
+                <br><br>
+                من أبرز هذه المبادرات الوطنية الطموحة مشروع "مسبار الأمل" الفضائي الإماراتي التاريخي الذي يعكس بوضوح طموحات دولة الإمارات الكبيرة في مجال علوم الفضاء واستكشاف كوكب المريخ والكواكب الأخرى، ليضع الإمارات ضمن قائمة الدول المتقدمة في مجال الفضاء والعلوم الحديثة. كما تبرز مبادرة "نور أبوظبي" التي تعد من أكبر وأهم محطات الطاقة الشمسية الكهروضوئية في العالم لإنتاج الطاقة النظيفة والصديقة للبيئة بقدرات إنتاجية عالية تسهم في تحقيق أهداف التنمية المستدامة. وتأتي مبادرة "مدرسة" الرقمية التعليمية الرائدة التي توفر تعليماً نوعياً مجانياً وشاملاً للطلبة والدارسين في مختلف أنحاء المنطقة العربية من خلال محتوى تعليمي رقمي متطور ومتنوع يشمل جميع المواد الدراسية باللغة العربية.
+                <br><br>
+                كما تسعى القيادة الرشيدة الحكيمة بكل جد واجتهاد إلى تحقيق استراتيجية الإمارات الطموحة للطاقة 2050 التي تستهدف رفع مساهمة الطاقة النظيفة والمتجددة إلى نسبة 50% من إجمالي مزيج الطاقة المنتج والمستهلك في الدولة، وذلك ضمن جهودها المتواصلة للحفاظ على البيئة ومواجهة تحديات التغير المناخي العالمي وتأثيراته السلبية على كوكب الأرض والأجيال القادمة. وتعمل الحكومة الرشيدة بإصرار وعزيمة على تحقيق رؤية الإمارات 2071 الشاملة التي تهدف إلى جعل دولة الإمارات العربية المتحدة الدولة الأفضل والأسعد في العالم بحلول مئويتها الوطنية، من خلال الاستثمار الأمثل في قطاعات التعليم المتقدم والابتكار المستمر والبنية التحتية المتطورة وتمكين الشباب الإماراتي وتطوير قدراتهم ومهاراتهم لبناء مستقبل مشرق ومزدهر.
+            </div>
+
+            <!-- Question 1 -->
+            <div class="question-block">
+                <div class="question-header">السؤال 1 من 25 | 4 درجات</div>
+                <div class="question-text">ما الفكرة الرئيسة للنص؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q1" value="1" id="q1a1">
+                        <label for="q1a1">مشروع مسبار الأمل ودوره في استكشاف المريخ والفضاء</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" value="2" id="q1a2">
+                        <label for="q1a2">المبادرات التنموية الشاملة لبناء مجتمع مستدام في الإمارات</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" value="3" id="q1a3">
+                        <label for="q1a3">استراتيجية الطاقة 2050 وأهدافها البيئية المستقبلية فقط</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" value="4" id="q1a4">
+                        <label for="q1a4">التعليم الرقمي في المنطقة العربية عبر مبادرة مدرسة فقط</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-block">
+                <div class="question-header">السؤال 2 من 25 | 4 درجات</div>
+                <div class="question-text">ما معنى "المبادرات التنموية" كما ورد في النص؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q2" value="1" id="q2a1">
+                        <label for="q2a1">المشاريع العقارية والإنشائية الكبرى في الإمارات فقط</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" value="2" id="q2a2">
+                        <label for="q2a2">البرامج الشاملة للتطور والنمو في مختلف المجالات الحيوية</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" value="3" id="q2a3">
+                        <label for="q2a3">الأنشطة الرياضية والترفيهية والثقافية للمجتمع فقط</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" value="4" id="q2a4">
+                        <label for="q2a4">الاستثمارات المالية الخارجية في دول أخرى من المنطقة</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-block">
+                <div class="question-header">السؤال 3 من 25 | 4 درجات</div>
+                <div class="question-text">أي من الخيارات يمثل دليلاً من النص على دور الحكام في التطوير؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q3" value="1" id="q3a1">
+                        <label for="q3a1">الموقع الجغرافي الاستراتيجي المتميز لدولة الإمارات العربية</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" value="2" id="q3a2">
+                        <label for="q3a2">إطلاق مبادرات متنوعة في الطاقة والتعليم والصحة والابتكار</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" value="3" id="q3a3">
+                        <label for="q3a3">عدد السكان الكبير والمتنوع في دولة الإمارات العربية المتحدة</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" value="4" id="q3a4">
+                        <label for="q3a4">المناخ الصحراوي الحار السائد في معظم مناطق دولة الإمارات</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-block">
+                <div class="question-header">السؤال 4 من 25 | 4 درجات</div>
+                <div class="question-text">حسب النص، ما نسبة الطاقة النظيفة المستهدفة بحلول 2050؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q4" value="1" id="q4a1">
+                        <label for="q4a1">30% من إجمالي مزيج الطاقة في دولة الإمارات العربية</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" value="2" id="q4a2">
+                        <label for="q4a2">40% من إجمالي مزيج الطاقة في دولة الإمارات العربية</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" value="3" id="q4a3">
+                        <label for="q4a3">50% من إجمالي مزيج الطاقة في دولة الإمارات العربية</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" value="4" id="q4a4">
+                        <label for="q4a4">60% من إجمالي مزيج الطاقة في دولة الإمارات العربية</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question-block">
+                <div class="question-header">السؤال 5 من 25 | 4 درجات</div>
+                <div class="question-text">أي من المبادرات التالية يرتبط بمجال علوم الفضاء واستكشاف الكواكب؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q5" value="1" id="q5a1">
+                        <label for="q5a1">مبادرة نور أبوظبي لإنتاج الطاقة الشمسية والكهرباء</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" value="2" id="q5a2">
+                        <label for="q5a2">مبادرة مدرسة الرقمية للتعليم في المنطقة العربية</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" value="3" id="q5a3">
+                        <label for="q5a3">مشروع مسبار الأمل الفضائي لاستكشاف كوكب المريخ</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" value="4" id="q5a4">
+                        <label for="q5a4">استراتيجية الإمارات 2050 للطاقة المتجددة والنظيفة</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-primary" id="nextSection1" onclick="goToSection(2)">الانتقال إلى الأسئلة التالية ←</button>
+            </div>
+        </div>
+
+        <!-- Section 2: Questions 6-10 -->
+        <div class="section-container" data-section="2">
+            <div class="reading-passage">
+                <div class="passage-title">📊 ادرس الجدول التالي ثم أجب عن الأسئلة من 6 إلى 10</div>
+                تسعى دولة الإمارات العربية المتحدة بشكل حثيث ومستمر إلى تنويع مصادر الطاقة لديها من خلال الاستثمار الكبير في مشاريع الطاقة المتجددة والنظيفة والصديقة للبيئة، وذلك في إطار التزامها العالمي بمواجهة التغير المناخي وتحقيق التنمية المستدامة والحفاظ على البيئة للأجيال القادمة. وقد أنشأت الدولة عدداً من المشاريع الضخمة والرائدة في هذا المجال الحيوي والاستراتيجي، والتي تعد من أكبر وأحدث المشاريع على مستوى المنطقة والعالم، وتساهم بشكل فعال ومباشر في توفير احتياجات الدولة المتزايدة من الطاقة الكهربائية مع المحافظة على البيئة وخفض الانبعاثات الكربونية الضارة. تشمل هذه المشاريع محطات للطاقة الشمسية تستغل أشعة الشمس الوفيرة في الدولة، ومحطات للطاقة النووية السلمية التي تعد من أحدث التقنيات العالمية في مجال الطاقة النظيفة، بالإضافة إلى مشاريع مستقبلية لطاقة الرياح والهيدروجين الأخضر، مما يضع دولة الإمارات في مصاف الدول الرائدة عالمياً في مجال الطاقة المتجددة والمستدامة.
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>اسم المشروع</th>
+                        <th>الموقع</th>
+                        <th>الطاقة الإنتاجية</th>
+                        <th>نوع الطاقة</th>
+                        <th>سنة التشغيل</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>محطة نور أبوظبي</td>
+                        <td>أبوظبي</td>
+                        <td>1,177 ميجاواط</td>
+                        <td>طاقة شمسية</td>
+                        <td>2019</td>
+                    </tr>
+                    <tr>
+                        <td>مجمع محمد بن راشد آل مكتوم</td>
+                        <td>دبي</td>
+                        <td>5,000 ميجاواط</td>
+                        <td>طاقة شمسية</td>
+                        <td>مراحل متعددة</td>
+                    </tr>
+                    <tr>
+                        <td>محطة الظفرة للطاقة الشمسية</td>
+                        <td>أبوظبي</td>
+                        <td>2,000 ميجاواط</td>
+                        <td>طاقة شمسية</td>
+                        <td>2024</td>
+                    </tr>
+                    <tr>
+                        <td>محطة براكة للطاقة النووية</td>
+                        <td>أبوظبي</td>
+                        <td>5,600 ميجاواط</td>
+                        <td>طاقة نووية سلمية</td>
+                        <td>2020-2024</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Question 6 -->
+            <div class="question-block">
+                <div class="question-header">السؤال 6 من 25 | 4 درجات</div>
+                <div class="question-text">بناءً على الجدول، ما أكبر محطة طاقة من حيث القدرة الإنتاجية؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q6" value="1" id="q6a1">
+                        <label for="q6a1">محطة نور أبوظبي للطاقة الشمسية بقدرة 1,177 ميجاواط</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" value="2" id="q6a2">
+                        <label for="q6a2">مجمع محمد بن راشد للطاقة الشمسية بقدرة 5,000 ميجاواط</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" value="3" id="q6a3">
+                        <label for="q6a3">محطة الظفرة للطاقة الشمسية بقدرة 2,000 ميجاواط</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" value="4" id="q6a4">
+                        <label for="q6a4">محطة براكة للطاقة النووية السلمية بقدرة 5,600 ميجاواط</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="question-block">
+                <div class="question-header">السؤال 7 من 25 | 4 درجات</div>
+                <div class="question-text">ما الاستنتاج الصحيح من تحليل البيانات الواردة في الجدول؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q7" value="1" id="q7a1">
+                        <label for="q7a1">تعتمد الإمارات فقط على الطاقة الشمسية دون أنواع أخرى</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" value="2" id="q7a2">
+                        <label for="q7a2">تنوع الإمارات مصادر الطاقة النظيفة بين الشمسية والنووية</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" value="3" id="q7a3">
+                        <label for="q7a3">جميع محطات الطاقة المذكورة موجودة في دبي حصرياً</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" value="4" id="q7a4">
+                        <label for="q7a4">لا توجد أي محطات طاقة في إمارة أبوظبي على الإطلاق</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="question-block">
+                <div class="question-header">السؤال 8 من 25 | 4 درجات</div>
+                <div class="question-text">بناءً على الجدول، كم عدد محطات الطاقة الشمسية المذكورة؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q8" value="1" id="q8a1">
+                        <label for="q8a1">محطة واحدة فقط للطاقة الشمسية في دولة الإمارات</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" value="2" id="q8a2">
+                        <label for="q8a2">محطتان اثنتان للطاقة الشمسية في دولة الإمارات</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" value="3" id="q8a3">
+                        <label for="q8a3">ثلاث محطات للطاقة الشمسية في دولة الإمارات</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" value="4" id="q8a4">
+                        <label for="q8a4">أربع محطات للطاقة الشمسية في دولة الإمارات</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="question-block">
+                <div class="question-header">السؤال 9 من 25 | 4 درجات</div>
+                <div class="question-text">أي جهد بيئي واضح تبذله الإمارات لحماية البيئة وتحقيق الاستدامة؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q9" value="1" id="q9a1">
+                        <label for="q9a1">الاعتماد فقط على النفط والغاز الطبيعي التقليديين</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q9" value="2" id="q9a2">
+                        <label for="q9a2">الاستثمار في الطاقة المتجددة لخفض الانبعاثات الكربونية</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q9" value="3" id="q9a3">
+                        <label for="q9a3">إيقاف جميع المشاريع الصناعية والتنموية في الإمارات</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q9" value="4" id="q9a4">
+                        <label for="q9a4">الاستيراد الكامل لاحتياجات الطاقة من دول أخرى فقط</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 10 -->
+            <div class="question-block">
+                <div class="question-header">السؤال 10 من 25 | 4 درجات</div>
+                <div class="info-box">
+                    <strong>💡 تلميح:</strong> المطلوب جمع الطاقة الإنتاجية لمحطات الطاقة <strong>الشمسية</strong> في <strong>أبوظبي</strong> فقط:<br>
+                    • محطة نور أبوظبي: 1,177 ميجاواط<br>
+                    • محطة الظفرة: 2,000 ميجاواط
+                </div>
+                <div class="question-text">ما مجموع الطاقة الإنتاجية لمحطات الطاقة الشمسية في أبوظبي فقط؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q10" value="1" id="q10a1">
+                        <label for="q10a1">1,177 ميجاواط (محطة نور أبوظبي فقط للطاقة الشمسية)</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q10" value="2" id="q10a2">
+                        <label for="q10a2">2,000 ميجاواط (محطة الظفرة فقط للطاقة الشمسية)</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q10" value="3" id="q10a3">
+                        <label for="q10a3">3,177 ميجاواط (مجموع المحطتين الشمسيتين معاً)</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q10" value="4" id="q10a4">
+                        <label for="q10a4">5,600 ميجاواط (محطة براكة للطاقة النووية السلمية)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="goToSection(1)">→ العودة للأسئلة السابقة</button>
+                <button class="btn btn-primary" onclick="goToSection(3)">الانتقال إلى الأسئلة التالية ←</button>
+            </div>
+        </div>
+
+        <!-- Section 3: Questions 11-15 -->
+        <div class="section-container" data-section="3">
+            <div class="reading-passage">
+                <div class="passage-title">📖 اقرأ النص التالي ثم أجب عن الأسئلة من 11 إلى 15</div>
+                أثبتت دولة الإمارات العربية المتحدة على مدى السنوات الماضية قدرتها الاستثنائية والفريدة على مواجهة مختلف أنواع الأزمات المحلية والعالمية من خلال استراتيجيات فعّالة ومرنة وشاملة تعتمد على التخطيط المسبق الدقيق والاستجابة السريعة والفورية والاستباقية للتحديات المختلفة. خلال جائحة كوفيد-19 العالمية التي اجتاحت العالم في عام 2020 وأثرت على جميع جوانب الحياة، اتخذت دولة الإمارات إجراءات استباقية شاملة ومتكاملة شملت تطوير البنية التحتية الصحية بشكل كبير وزيادة قدرات المستشفيات والمراكز الصحية، وإطلاق حملات تطعيم واسعة النطاق وشاملة كانت من الأسرع والأكثر فعالية على مستوى العالم أجمع، وتوفير الدعم الاقتصادي والاجتماعي السخي للمتضررين من مختلف القطاعات والفئات في المجتمع.
+                <br><br>
+                كما نجحت الإمارات في التعامل الفعّال والحكيم مع تحديات أمن الطاقة العالمية والمحلية من خلال تنويع مصادر الطاقة المتاحة لديها والاستثمار الكبير والمستمر في مشاريع الطاقة المتجددة والنظيفة والنووية السلمية، مما يضمن استدامة إمدادات الطاقة للدولة ويقلل من الاعتماد على مصدر واحد. وفي مواجهة تحديات الأمن الغذائي العالمية المتزايدة، أطلقت الدولة الاستراتيجية الوطنية للأمن الغذائي 2051 التي تهدف إلى تنويع مصادر الغذاء وتطوير نظم الزراعة المستدامة والتقنيات الحديثة في مجال الإنتاج الغذائي. وتعتمد استراتيجيات الإمارات في مواجهة الأزمات على مبادئ أساسية راسخة منها: الاستعداد والتخطيط المسبق الدقيق، واتخاذ القرارات المبنية على البيانات والدراسات العلمية الموثوقة، والتعاون المحلي والإقليمي والدولي الفعّال، والاستثمار المستمر في التكنولوجيا والابتكار والبحث العلمي، وبناء احتياطيات استراتيجية تكفي لمواجهة أي طارئ مستقبلي.
+            </div>
+
+            <!-- Questions 11-15 -->
+            <div class="question-block">
+                <div class="question-header">السؤال 11 من 25 | 4 درجات</div>
+                <div class="question-text">ما الاستراتيجية الرئيسة التي اتبعتها الإمارات في مواجهة كوفيد-19؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q11" value="1" id="q11a1">
+                        <label for="q11a1">إغلاق الحدود الجوية والبحرية فقط دون إجراءات أخرى</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q11" value="2" id="q11a2">
+                        <label for="q11a2">إجراءات استباقية شاملة للصحة والاقتصاد والتطعيم والدعم</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q11" value="3" id="q11a3">
+                        <label for="q11a3">الانتظار والترقب حتى انتهاء الجائحة عالمياً دون تدخل</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q11" value="4" id="q11a4">
+                        <label for="q11a4">الاعتماد الكامل على المساعدات الخارجية من الدول الأخرى</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-header">السؤال 12 من 25 | 4 درجات</div>
+                <div class="question-text">كيف واجهت الإمارات تحديات أمن الطاقة والاستدامة البيئية؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q12" value="1" id="q12a1">
+                        <label for="q12a1">الاعتماد على مصدر واحد فقط للطاقة لتسهيل الإدارة</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q12" value="2" id="q12a2">
+                        <label for="q12a2">تنويع مصادر الطاقة والاستثمار في المتجددة والنووية السلمية</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q12" value="3" id="q12a3">
+                        <label for="q12a3">استيراد جميع احتياجات الطاقة من الدول الخارجية</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q12" value="4" id="q12a4">
+                        <label for="q12a4">وقف استخدام الطاقة تدريجياً والعودة للحياة التقليدية</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-header">السؤال 13 من 25 | 4 درجات</div>
+                <div class="question-text">ما أحد المبادئ الأساسية لاستراتيجيات الإمارات في مواجهة الأزمات؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q13" value="1" id="q13a1">
+                        <label for="q13a1">الانتظار حتى وقوع الأزمة ثم التصرف وفق المستجدات</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q13" value="2" id="q13a2">
+                        <label for="q13a2">الاعتماد فقط على الحلول التقليدية المعروفة سابقاً</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q13" value="3" id="q13a3">
+                        <label for="q13a3">الاستعداد المسبق واتخاذ القرارات المبنية على البيانات العلمية</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q13" value="4" id="q13a4">
+                        <label for="q13a4">تجاهل التعاون الدولي والاعتماد على الجهود الذاتية فقط</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-header">السؤال 14 من 25 | 4 درجات</div>
+                <div class="question-text">متى من المتوقع تحقيق أهداف الاستراتيجية الوطنية للأمن الغذائي؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q14" value="1" id="q14a1">
+                        <label for="q14a1">عام 2030 ضمن أهداف التنمية المستدامة العالمية</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q14" value="2" id="q14a2">
+                        <label for="q14a2">عام 2040 ضمن الخطط الاستراتيجية طويلة المدى</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q14" value="3" id="q14a3">
+                        <label for="q14a3">عام 2051 بالتزامن مع يوبيل الإمارات الذهبي</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q14" value="4" id="q14a4">
+                        <label for="q14a4">عام 2071 بالتزامن مع مئوية الإمارات الوطنية</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-header">السؤال 15 من 25 | 4 درجات</div>
+                <div class="question-text">ما الاستنتاج الصحيح من النص بشأن نهج الإمارات في إدارة الأزمات؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q15" value="1" id="q15a1">
+                        <label for="q15a1">نهج عشوائي غير مخطط يعتمد على ردود الفعل اللحظية</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q15" value="2" id="q15a2">
+                        <label for="q15a2">نهج استباقي شامل يعتمد على التخطيط والتكنولوجيا والتعاون</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q15" value="3" id="q15a3">
+                        <label for="q15a3">نهج يعتمد فقط على الحلول الخارجية من المنظمات الدولية</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q15" value="4" id="q15a4">
+                        <label for="q15a4">نهج محدود النطاق في مجال واحد فقط دون شمولية</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="goToSection(2)">→ العودة للأسئلة السابقة</button>
+                <button class="btn btn-primary" onclick="goToSection(4)">الانتقال إلى الأسئلة التالية ←</button>
+            </div>
+        </div>
+
+        <!-- Section 4: Questions 16-20 -->
+        <div class="section-container" data-section="4">
+            <div class="reading-passage">
+                <div class="passage-title">📖 اقرأ النص التالي ثم أجب عن الأسئلة من 16 إلى 20</div>
+                تواجه دولة الإمارات العربية المتحدة تحديات متعددة في مجال الطاقة تتمثل في زيادة مستمرة في الطلب على الطاقة بنسبة 6% سنوياً بسبب النمو الاقتصادي السريع والتطور الصناعي الكبير والزيادة السكانية المضطردة وتوسع المدن والمشاريع التنموية الضخمة. في الوقت نفسه، تسعى الدولة بجدية وإصرار لخفض الانبعاثات الكربونية الضارة بنسبة 70% بحلول عام 2050 وفقاً لالتزاماتها الدولية في اتفاقية باريس للمناخ وأهداف التنمية المستدامة العالمية. تتمتع دولة الإمارات بمميزات طبيعية فريدة حيث تشرق الشمس في سماء الدولة أكثر من 300 يوم في السنة بمعدل 8-10 ساعات يومياً، مما يوفر فرصاً هائلة وكبيرة للاستثمار في مشاريع الطاقة الشمسية الكهروضوئية التي تعد من أنظف مصادر الطاقة المتجددة وأكثرها استدامة.
+                <br><br>
+                كما تمتلك الإمارات سواحل طويلة وممتدة تبلغ أكثر من 700 كيلومتر على الخليج العربي وخليج عمان، حيث تتوفر رياح بحرية مستمرة وقوية على مدار العام تصلح لإقامة مزارع كبيرة لطاقة الرياح البحرية والبرية. لذلك، تعمل الدولة على وضع وتنفيذ استراتيجيات شاملة ومتكاملة لتحقيق التوازن الدقيق بين تلبية الطلب المتزايد على الطاقة من جهة، وخفض الانبعاثات الكربونية والحفاظ على البيئة من جهة أخرى، من خلال التوسع الكبير في مشاريع الطاقة المتجددة والنظيفة، وتطوير تقنيات كفاءة استخدام الطاقة في المباني والمصانع، والاستثمار في البحث العلمي والابتكار التكنولوجي في مجال الطاقة المستدامة، وتشجيع المواطنين والمقيمين على ترشيد استهلاك الطاقة والمياه، وبناء شبكات ذكية لتوزيع الطاقة وتخزينها بكفاءة عالية.
+            </div>
+
+            <!-- Questions 16-20 -->
+            <div class="question-block">
+                <div class="question-header">السؤال 16 من 25 | 4 درجات</div>
+                <div class="question-text">ما الحل الأمثل للموازنة بين زيادة الطلب وخفض الانبعاثات؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q16" value="1" id="q16a1">
+                        <label for="q16a1">وقف جميع المشاريع التنموية في الدولة لتقليل الاستهلاك</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q16" value="2" id="q16a2">
+                        <label for="q16a2">التوسع في مشاريع الطاقة المتجددة مع تطوير تقنيات الكفاءة</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q16" value="3" id="q16a3">
+                        <label for="q16a3">الاعتماد فقط على استيراد الطاقة من دول أخرى مجاورة</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q16" value="4" id="q16a4">
+                        <label for="q16a4">تجاهل مسألة الانبعاثات والتركيز على النمو الاقتصادي فقط</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-header">السؤال 17 من 25 | 4 درجات</div>
+                <div class="question-text">بناءً على التفكير الناقد، لماذا تركز الإمارات على الطاقة الشمسية؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q17" value="1" id="q17a1">
+                        <label for="q17a1">لأنها الخيار الوحيد المتاح للدولة في الوقت الحالي</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q17" value="2" id="q17a2">
+                        <label for="q17a2">لتوفر أشعة الشمس أكثر من 300 يوم مما يجعلها مستدامة</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q17" value="3" id="q17a3">
+                        <label for="q17a3">لأنها أرخص من جميع المصادر الأخرى دائماً وفي كل الأحوال</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q17" value="4" id="q17a4">
+                        <label for="q17a4">لعدم وجود بدائل أخرى للطاقة في دولة الإمارات</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-header">السؤال 18 من 25 | 4 درجات</div>
+                <div class="question-text">ما الموقع الأنسب لإقامة محطة طاقة رياح جديدة بناءً على المعلومات؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q18" value="1" id="q18a1">
+                        <label for="q18a1">وسط المدن السكنية الكبرى لتقليل تكاليف النقل</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q18" value="2" id="q18a2">
+                        <label for="q18a2">المناطق الصحراوية الداخلية البعيدة عن الساحل فقط</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q18" value="3" id="q18a3">
+                        <label for="q18a3">المناطق الساحلية حيث الرياح المستمرة والقوية طوال العام</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q18" value="4" id="q18a4">
+                        <label for="q18a4">بالقرب من المطارات الدولية لسهولة الوصول للصيانة</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-header">السؤال 19 من 25 | 4 درجات</div>
+                <div class="question-text">أي مهارة تفكير تُستخدم عند تحليل زيادة الطلب على الطاقة؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q19" value="1" id="q19a1">
+                        <label for="q19a1">التفكير العاطفي القائم على المشاعر والانطباعات الشخصية</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q19" value="2" id="q19a2">
+                        <label for="q19a2">التفكير الناقد والتحليلي لحل المشكلات واتخاذ القرارات</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q19" value="3" id="q19a3">
+                        <label for="q19a3">التفكير العشوائي غير المنظم دون منهجية واضحة ومحددة</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q19" value="4" id="q19a4">
+                        <label for="q19a4">التخمين غير المدروس دون الاعتماد على بيانات أو معلومات</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-header">السؤال 20 من 25 | 4 درجات</div>
+                <div class="question-text">ما القرار الأفضل لتحقيق استدامة الطاقة في المستقبل؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q20" value="1" id="q20a1">
+                        <label for="q20a1">الاعتماد على مصدر واحد فقط للطاقة لتسهيل الإدارة</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q20" value="2" id="q20a2">
+                        <label for="q20a2">تنويع مصادر الطاقة بين الشمسية والنووية السلمية والرياح</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q20" value="3" id="q20a3">
+                        <label for="q20a3">عدم التخطيط للمستقبل والتعامل مع المشكلات عند حدوثها</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q20" value="4" id="q20a4">
+                        <label for="q20a4">وقف إنتاج الطاقة المحلية والاعتماد على الاستيراد الكامل</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="goToSection(3)">→ العودة للأسئلة السابقة</button>
+                <button class="btn btn-primary" onclick="goToSection(5)">الانتقال إلى الأسئلة الأخيرة ←</button>
+            </div>
+        </div>
+
+        <!-- Section 5: Questions 21-25 -->
+        <div class="section-container" data-section="5">
+            <div class="reading-passage">
+                <div class="passage-title">📖 اقرأ النص التالي ثم أجب عن الأسئلة من 21 إلى 25</div>
+                يمثل السنع الإماراتي الأصيل مجموعة شاملة ومتكاملة من القيم الأخلاقية الرفيعة والعادات الاجتماعية النبيلة والأخلاق الحميدة الموروثة عبر الأجيال المتعاقبة، والتي تشكل جزءاً أساسياً وجوهرياً ومحورياً من الهوية الثقافية العريقة والتراثية الغنية لدولة الإمارات العربية المتحدة، والتي تقوي وتعزز الروابط الاجتماعية القوية والمتينة بين أفراد المجتمع الإماراتي في جميع الإمارات السبع، وتعزز التماسك والتلاحم الوطني القوي والانتماء العميق للوطن والولاء الراسخ للقيادة الرشيدة الحكيمة. وهو مأخوذ ومستمد بشكل رئيسي وأساسي من القيم والأخلاق الإسلامية السمحة والمبادئ الدينية الراسخة، انطلاقاً من قوله صلى الله عليه وسلم الكريم: (إنما بعثت لأتمم مكارم الأخلاق)، والذي يعتبر جزءاً لا يتجزأ ومكوناً أساسياً من الحياة اليومية المعاشة للأسر الإماراتية عبر جميع الأجيال الماضية والحاضرة والمستقبلية.
+                <br><br>
+                يشمل السنع الإماراتي قيماً نبيلة ورفيعة متعددة ومتنوعة منها: الكرم الفياض والضيافة الأصيلة التي تميز المجتمع الإماراتي، والاحترام العميق والتقدير الكبير للكبار وكبار السن وتوقيرهم والأخذ بمشورتهم، والتعاون المثمر والتكافل الاجتماعي القوي بين أفراد المجتمع في السراء والضراء، والصدق والأمانة والنزاهة في جميع التعاملات والمعاملات اليومية، والوفاء بالعهد والالتزام بالوعود، والتسامح والتعايش السلمي مع الآخرين من مختلف الثقافات والجنسيات، والشجاعة والإقدام في مواجهة التحديات. وتحرص القيادة الرشيدة الحكيمة على تعزيز هذه القيم الأصيلة والعريقة ونقلها وتوريثها للأجيال الجديدة الناشئة من خلال المؤسسات التعليمية المختلفة والمراكز الثقافية المتنوعة ووسائل الإعلام المتعددة، وتوثيقها وحفظها في الكتب والمتاحف ونشرها محلياً على مستوى الدولة ودولياً على مستوى العالم كجزء مهم وأساسي من الهوية الوطنية الإماراتية المميزة والفريدة التي تفخر بها الدولة وتعتز بها أمام العالم أجمع.
+            </div>
+
+            <!-- Questions 21-25 -->
+            <div class="question-block">
+                <div class="question-header">السؤال 21 من 25 | 4 درجات</div>
+                <div class="question-text">ما المعنى الصحيح للسنع الإماراتي كما ورد في النص؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q21" value="1" id="q21a1">
+                        <label for="q21a1">المنتجات الصناعية والمحلية المصنعة في الإمارات فقط</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q21" value="2" id="q21a2">
+                        <label for="q21a2">القيم والعادات الموروثة التي تشكل الهوية الثقافية والتراثية</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q21" value="3" id="q21a3">
+                        <label for="q21a3">الصناعات الغذائية والزراعية في دولة الإمارات فقط</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q21" value="4" id="q21a4">
+                        <label for="q21a4">الأزياء التقليدية والملابس الشعبية الإماراتية فقط</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-header">السؤال 22 من 25 | 4 درجات</div>
+                <div class="question-text">ما المصدر الرئيس الذي استُمد منه السنع الإماراتي؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q22" value="1" id="q22a1">
+                        <label for="q22a1">الثقافات الأجنبية الوافدة من مختلف دول العالم</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q22" value="2" id="q22a2">
+                        <label for="q22a2">القيم والأخلاق الإسلامية السمحة والمبادئ الدينية الراسخة</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q22" value="3" id="q22a3">
+                        <label for="q22a3">العادات الغربية الحديثة المنتشرة في العصر الحالي</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q22" value="4" id="q22a4">
+                        <label for="q22a4">التقاليد الأوروبية المستوردة من القارة الأوروبية</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-header">السؤال 23 من 25 | 4 درجات</div>
+                <div class="question-text">أي من القيم التالية ليست من قيم السنع الإماراتي الأصيل؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q23" value="1" id="q23a1">
+                        <label for="q23a1">الكرم والضيافة الأصيلة المعروفة في المجتمع الإماراتي</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q23" value="2" id="q23a2">
+                        <label for="q23a2">الاحترام والتقدير للكبار وكبار السن في المجتمع</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q23" value="3" id="q23a3">
+                        <label for="q23a3">الأنانية والفردية وعدم التعاون مع أفراد المجتمع</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q23" value="4" id="q23a4">
+                        <label for="q23a4">التعاون والتكافل الاجتماعي بين جميع أفراد المجتمع</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-header">السؤال 24 من 25 | 4 درجات</div>
+                <div class="question-text">كيف تحافظ القيادة الرشيدة على السنع الإماراتي وتنقله للأجيال؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q24" value="1" id="q24a1">
+                        <label for="q24a1">بتجاهل القيم التقليدية والتركيز على القيم الحديثة فقط</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q24" value="2" id="q24a2">
+                        <label for="q24a2">من خلال المؤسسات التعليمية والثقافية والإعلامية للأجيال</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q24" value="3" id="q24a3">
+                        <label for="q24a3">بالاعتماد فقط على الثقافات الأجنبية الوافدة للبلاد</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q24" value="4" id="q24a4">
+                        <label for="q24a4">بوقف تعليم التراث والقيم التقليدية للأجيال الجديدة</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-header">السؤال 25 من 25 | 4 درجات</div>
+                <div class="question-text">ما الاستنتاج الصحيح من تحليل النص حول السنع الإماراتي؟</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q25" value="1" id="q25a1">
+                        <label for="q25a1">السنع الإماراتي قيم مستوردة من الثقافات الأجنبية الخارجية</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q25" value="2" id="q25a2">
+                        <label for="q25a2">منظومة قيمية أصيلة مستمدة من الإسلام تعزز الهوية والتماسك</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q25" value="3" id="q25a3">
+                        <label for="q25a3">السنع الإماراتي يقتصر فقط على الأزياء التقليدية والملابس</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q25" value="4" id="q25a4">
+                        <label for="q25a4">لا توجد علاقة للسنع الإماراتي بالقيم والمبادئ الإسلامية</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="goToSection(4)">→ العودة للأسئلة السابقة</button>
+                <button class="btn btn-submit" onclick="submitQuiz()">🏁 إنهاء الاختبار وعرض النتيجة</button>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="results" id="results">
+            <h2>🎉 نتيجة الاختبار النهائية</h2>
+            <div class="score-circle">
+                <div class="score" id="scoreValue">0</div>
+                <div style="font-size: 22px; margin-top: 10px;">من 100</div>
+            </div>
+            <div id="resultMessage" style="font-size: 26px; margin: 30px; font-weight: bold; color: #1e3c72;"></div>
+            <div style="background: #f8f9fa; padding: 30px; border-radius: 15px; display: inline-block; margin: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+                <div style="margin: 15px; font-size: 19px;">✅ الإجابات الصحيحة: <strong id="correctCount" style="color: #28a745;">0</strong> من 25</div>
+                <div style="margin: 15px; font-size: 19px;">❌ الإجابات الخاطئة: <strong id="incorrectCount" style="color: #dc3545;">0</strong> من 25</div>
+                <div style="margin: 15px; font-size: 19px;">📊 النسبة المئوية: <strong id="percentage" style="color: #667eea;">0%</strong></div>
+            </div>
+            <br><br>
+            <button class="btn btn-primary" onclick="restartQuiz()" style="margin: 10px;">🔄 إعادة الاختبار من البداية</button>
+            <button class="btn btn-submit" onclick="showCertificate()" style="background: #ffc107; color: #333; margin: 10px;">🏆 عرض الشهادة وطباعتها</button>
+        </div>
+    </div>
+
+    <!-- Certificate -->
+    <div class="certificate" id="certificate">
+        <div class="certificate-title">🎓 شـهـادة تـقـديـر</div>
+        <p style="text-align: center; font-size: 20px; color: #666; margin: 10px;">مدرسة محمد بن راشد الحلقة الثالثة - دبي</p>
+        <p style="text-align: center; margin: 40px 0; font-size: 18px; color: #333;">تشهد إدارة المدرسة بأن الطالب / الطالبة</p>
+        <div style="text-align: center;">
+            <div class="student-name" id="studentNameCert">[اسم الطالب]</div>
+        </div>
+        <p style="text-align: center; margin: 30px; font-size: 17px; line-height: 2; color: #333;">
+            قد أتم/أتمت بنجاح اختبار نهاية الفصل الدراسي الثالث<br>
+            للعام الدراسي 2025-2026<br>
+            في مادة <strong style="color: #1e3c72;">الدراسات الاجتماعية</strong> - الصف الثاني عشر
+        </p>
+        <p style="text-align: center; font-size: 32px; color: #28a745; font-weight: bold; margin: 30px;" id="certificateScore">الدرجة: 0 من 100</p>
+        <p style="text-align: center; margin: 30px; color: #666; font-size: 16px;">نتمنى لك/لكِ دوام التفوق والنجاح في مسيرتك التعليمية</p>
+        
+        <div style="text-align: center; margin-top: 60px;">
+            <div class="signature-block">
+                <div class="signature-line"></div>
+                <div style="font-weight: bold; color: #1e3c72; font-size: 20px; margin-top: 10px;">عبدالله عيسى</div>
+                <div style="color: #666; font-size: 15px; margin-top: 5px;">مدير المدرسة</div>
+            </div>
+            <div class="signature-block">
+                <div class="signature-line"></div>
+                <div style="font-weight: bold; color: #1e3c72; font-size: 20px; margin-top: 10px;">رائد السقار</div>
+                <div style="color: #666; font-size: 15px; margin-top: 5px;">معلم الدراسات الاجتماعية</div>
+            </div>
+        </div>
+        
+        <p style="text-align: center; margin-top: 40px; color: #666; font-size: 16px;">التاريخ: <span id="certificateDate"></span></p>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <button class="btn btn-primary" onclick="window.print()" style="font-size: 18px;">🖨️ طباعة الشهادة</button>
+            <button class="btn btn-secondary" onclick="hideCertificate()" style="font-size: 18px;">↩️ العودة للنتائج</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <strong>🏫 مدرسة محمد بن راشد الحلقة الثالثة - دبي</strong> | تصميم وإعداد: الأستاذ رائد السقار 🎨
+    </div>
+
+    <script>
+        const correctAnswers = {
+            1: 2, 2: 2, 3: 2, 4: 3, 5: 3, 6: 4, 7: 2, 8: 3, 9: 2, 10: 3,
+            11: 2, 12: 2, 13: 3, 14: 3, 15: 2, 16: 2, 17: 2, 18: 3, 19: 2, 20: 2,
+            21: 2, 22: 2, 23: 3, 24: 2, 25: 2
+        };
+
+        let answers = {};
+        let studentName = '';
+        let finalScore = 0;
+
+        function goToSection(num) {
+            document.querySelectorAll('.section-container').forEach(s => s.classList.remove('active'));
+            document.querySelector(`[data-section="${num}"]`).classList.add('active');
+            document.getElementById('progressBar').style.width = ((num * 20)) + '%';
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        document.querySelectorAll('.option').forEach(opt => {
+            opt.addEventListener('click', function(e) {
+                if (e.target.tagName !== 'INPUT') {
+                    this.querySelector('input').checked = true;
+                }
+                const qNum = this.querySelector('input').name.replace('q', '');
+                answers[qNum] = parseInt(this.querySelector('input').value);
+                
+                const container = this.closest('.question-block');
+                container.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        function submitQuiz() {
+            if (Object.keys(answers).length < 25) {
+                if (!confirm(`أجبت على ${Object.keys(answers).length} من 25 سؤال. هل تريد المتابعة؟`)) return;
+            }
+
+            let correct = 0;
+            for (let i = 1; i <= 25; i++) {
+                if (answers[i] === correctAnswers[i]) correct++;
+            }
+
+            finalScore = correct * 4;
+            const percent = (correct / 25) * 100;
+
+            document.getElementById('scoreValue').textContent = finalScore;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('incorrectCount').textContent = 25 - correct;
+            document.getElementById('percentage').textContent = percent.toFixed(1) + '%';
+
+            let msg = '';
+            if (percent >= 90) msg = '🎉 ممتاز جداً! أداء استثنائي ومتميز';
+            else if (percent >= 80) msg = '🌟 ممتاز! أداء رائع ومشرف';
+            else if (percent >= 70) msg = '👍 جيد جداً! استمر في التقدم';
+            else if (percent >= 60) msg = '✓ جيد! يمكنك تحقيق الأفضل';
+            else if (percent >= 50) msg = '📚 مقبول! راجع المادة';
+            else msg = '💪 يحتاج مزيد من الدراسة';
+            
+            document.getElementById('resultMessage').textContent = msg;
+
+            document.querySelectorAll('.section-container').forEach(s => s.classList.remove('active'));
+            document.getElementById('results').classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function restartQuiz() {
+            answers = {};
+            finalScore = 0;
+            studentName = '';
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+            document.getElementById('results').classList.remove('active');
+            document.querySelector('[data-section="1"]').classList.add('active');
+            document.getElementById('progressBar').style.width = '0%';
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function showCertificate() {
+            if (!studentName) {
+                studentName = prompt('من فضلك، أدخل اسم الطالب/ة:') || 'الطالب المتميز';
+            }
+            document.getElementById('studentNameCert').textContent = studentName;
+            document.getElementById('certificateScore').textContent = `الدرجة: ${finalScore} من 100`;
+            document.getElementById('certificateDate').textContent = new Date().toLocaleDateString('ar-EG', { 
+                year: 'numeric', month: 'long', day: 'numeric' 
+            });
+            document.querySelector('.container').style.display = 'none';
+            document.getElementById('certificate').classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function hideCertificate() {
+            document.getElementById('certificate').classList.remove('active');
+            document.querySelector('.container').style.display = 'block';
+            document.getElementById('results').classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
